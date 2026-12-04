@@ -54,7 +54,7 @@ test('vote commit then disconnect shows uncertainty and never retries the POST',
   // Given a verified student and a real public proposal with zero votes.
   await login(context, 'student');
   await page.goto('/proposals');
-  const vote = page.getByRole('button', { name: /覆議\/聯署|已聯署/ });
+  const vote = page.getByRole('button', { name: /附議\/連署|已連署/ });
   await expect(vote.locator('span')).toHaveText('0');
   let posts = 0;
   // When the real backend commits but its response is lost.
@@ -72,7 +72,7 @@ test('vote commit then disconnect shows uncertainty and never retries the POST',
   await expect(page.locator('main').getByRole('alert')).toContainText('無法確認是否已儲存');
   await expect(vote).toBeEnabled();
   await expect(vote.locator('span')).toHaveText('1');
-  await expect(vote).toContainText('已聯署');
+  await expect(vote).toContainText('已連署');
   expect(posts).toBe(1);
   expect((await state(request)).total).toBe(1);
   expect(await page.evaluate(() => localStorage.getItem('voted_proposals:student'))).toBeNull();
@@ -83,24 +83,24 @@ test('confirmed vote and cancellation keep zero literal and ignore forged local 
   await login(context, 'student');
   await page.addInitScript(() => localStorage.setItem('voted_proposals:student', '["10000000-0000-4000-8000-000000000001"]'));
   await page.goto('/proposals');
-  const vote = page.getByRole('button', { name: /覆議\/聯署|已聯署/ });
+  const vote = page.getByRole('button', { name: /附議\/連署|已連署/ });
   await expect(vote.locator('span')).toHaveText('0');
   // When rapidly voting then cancelling after the confirmed receipt.
   await vote.evaluate(button => {
     button.dispatchEvent(new MouseEvent('click', { bubbles: true }));
     button.dispatchEvent(new MouseEvent('click', { bubbles: true }));
   });
-  await expect(vote).toContainText('已聯署');
+  await expect(vote).toContainText('已連署');
   expect((await state(request)).total).toBe(1);
   await page.reload();
-  await expect(vote).toContainText('已聯署');
+  await expect(vote).toContainText('已連署');
   await vote.click();
   // Then the receipt restores zero independently of the forged browser marker.
   await expect(vote.locator('span')).toHaveText('0');
   await expect(vote).toBeEnabled();
   expect((await state(request)).total).toBe(2);
   await page.reload();
-  await expect(vote).toContainText('覆議/聯署');
+  await expect(vote).toContainText('附議/連署');
   await expect(vote.locator('span')).toHaveText('0');
 });
 

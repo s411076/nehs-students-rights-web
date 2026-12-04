@@ -39,7 +39,7 @@ export function ProposalVote({ item }: { readonly item: ProposalDTO }) {
     if (owner.ballots.read(item.id) && !owner.operations.read(key)?.busy) void reconcile();
   }, [owner, item, key, reconcile]);
   const vote = async () => {
-    if (!auth.isLoggedIn) { window.alert('請先登入才能進行覆議！'); return; }
+    if (!auth.isLoggedIn) { window.alert('請先登入才能進行附議！'); return; }
     if (ballot.read()?.uncertain || owner.operations.read(key)?.busy) return;
     if (!mutation.checkReady()) return;
     const signal = owner.signal;
@@ -65,7 +65,7 @@ export function ProposalVote({ item }: { readonly item: ProposalDTO }) {
     <button type="button" onClick={() => void vote()} disabled={mutation.busy || uncertain || !mutation.canWrite}
       aria-pressed={displayed.voted} aria-busy={mutation.busy}
       className={displayed.voted ? ui.primaryButton : ui.secondaryButton}>
-      <ThumbsUp aria-hidden="true" className="size-4 shrink-0" /> {displayed.voted ? '已聯署 (點擊取消)' : '覆議/聯署'}{' '}
+      <ThumbsUp aria-hidden="true" className="size-4 shrink-0" /> {displayed.voted ? '已連署 (點擊取消)' : '附議/連署'}{' '}
       <span className={ui.badge}>{displayed.count}</span>
     </button>
     <ActionFeedback {...mutation.feedback} notice="" />

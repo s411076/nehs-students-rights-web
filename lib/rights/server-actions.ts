@@ -8,7 +8,7 @@ import { parseMutationReceipt, type MutationReceipt } from './receipts';
 export type { MutationReceipt } from './receipts';
 
 const STATUS: Record<ResultCode, number> = {
-  INVALID_PAYLOAD: 400, UNAUTHORIZED: 401, FORBIDDEN: 403, CONFLICT: 409,
+  INVALID_PAYLOAD: 400, UNAUTHORIZED: 401, FORBIDDEN: 403, NOT_FOUND: 404, CONFLICT: 409,
   PAYLOAD_TOO_LARGE: 413, UNSUPPORTED_MEDIA: 415, UNAVAILABLE: 503,
 };
 export function rightsResponse<T>(result: RightsResult<T>) {

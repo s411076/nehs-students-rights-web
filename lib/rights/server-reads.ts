@@ -4,7 +4,7 @@ import type { NextRequest } from 'next/server';
 import { requireAdmin } from '@/lib/auth/server';
 import { createRouteHandlerClient } from '@/lib/supabase/server';
 import { makeFailure, makeSuccess, type RightsResult } from './contracts';
-import { parsePage, parsePageParameters, type Page, type PageParameters } from './pagination';
+import { hasValidQueryKeys, parsePage, parsePageParameters, type Page, type PageParameters } from './pagination';
 import { parseQueuePage, parseQueueParameters, type QueuePage, type QueueParameters } from './queues';
 import { isPublicStatus, toAuthorDTO, toCommentDTO, toFeedbackPublicDTO, toHomeSectionDTO, toProposalDTO } from './queries';
 import { rightsDatabaseFailure, rightsException, rightsResponse } from './server-actions';
@@ -81,14 +81,15 @@ export async function rightsReadRoute(request: NextRequest, surface: ReadSurface
     const params = new URL(request.url).searchParams;
     const run = async (): Promise<RightsResult<unknown>> => {
       if (surface === 'authors' || surface === 'items') {
+        if (!hasValidQueryKeys(params, ['kind', 'id'])) return makeFailure('INVALID_PAYLOAD');
         if (surface === 'authors') await requireAdmin(client);
         const kind = params.get('kind');
         const id = validateId(params.get('id'));
-        if (!id.ok || params.getAll('kind').length !== 1 || params.getAll('id').length !== 1 ||
+        if (!id.ok ||
             (kind !== 'proposal' && kind !== 'feedback' && !(surface === 'authors' && kind === 'comment'))) return makeFailure('INVALID_PAYLOAD');
         const { data, error } = await client.rpc(surface === 'authors' ? 'rights_admin_author' : 'rights_get_public_item', { p_kind: kind, p_id: id.data });
         if (error) return rightsDatabaseFailure(error);
-        if (surface === 'items' && data === null) return makeSuccess(null);
+        if (surface === 'items' && data === null) return makeFailure('NOT_FOUND');
         const parsed = surface === 'authors' ? toAuthorDTO(data) : kind === 'proposal' ? publicProposal(data) : toFeedbackPublicDTO(data);
         return parsed ? makeSuccess(parsed) : makeFailure('UNAVAILABLE');
       }

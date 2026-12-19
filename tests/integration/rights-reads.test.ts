@@ -8,6 +8,7 @@ import { sessionRequest } from '../fixtures/server-auth-request';
 vi.mock('server-only', () => ({}));
 import { GET as pending } from '../../app/api/rights/proposals/pending/route';
 import { GET as authors } from '../../app/api/rights/authors/route';
+import { GET as items } from '../../app/api/rights/items/route';
 import { GET as queue } from '../../app/api/rights/queue/route';
 import { proxy } from '../../proxy';
 
@@ -18,6 +19,19 @@ beforeEach(async () => {
   vi.stubEnv('NEXT_PUBLIC_SUPABASE_ANON_KEY', fakePublishableKey);
 });
 afterEach(async () => { vi.unstubAllEnvs(); await fixture.close(); });
+test.each([{ path: 'items', handler: items }, { path: 'authors', handler: authors }])('rejects unknown query keys on $path', async ({ path, handler }) => {
+  const seeded = await sessionRequest(fixture.url, 'admin');
+  const response = await handler(new NextRequest(`http://localhost/api/rights/${path}?kind=feedback&id=20000000-0000-4000-8000-000000000001&filter=all`, {
+    headers: seeded.headers,
+  }));
+  expect(response.status).toBe(400);
+  expect(await response.json()).toMatchObject({ ok: false, code: 'INVALID_PAYLOAD' });
+});
+test('returns 404 for a missing public item', async () => {
+  const response = await items(new NextRequest('http://localhost/api/rights/items?kind=feedback&id=20000000-0000-4000-8000-999999999999'));
+  expect(response.status).toBe(404);
+  expect(await response.json()).toEqual({ ok: false, code: 'NOT_FOUND', message: '此項目未公開、已刪除或無法存取。' });
+});
 test.each(['student', 'outsider', 'unconfirmed'] as const)('denies pending read for %s before private RPC', async identity => {
   const seeded = await sessionRequest(fixture.url, identity);
   const response = await pending(seeded);

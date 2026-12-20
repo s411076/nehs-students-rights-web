@@ -2,13 +2,13 @@
 
 A campus website where students post proposals, sign petitions, send feedback and read announcements. Built with the Next.js App Router and Supabase.
 
-[![Next.js 16](https://img.shields.io/badge/Next.js-16-black)](https://nextjs.org) [![React 19](https://img.shields.io/badge/React-19-blue)](https://react.dev) [![Node.js 22.22.2 minimum](https://img.shields.io/badge/Node.js-22.22.2%20minimum-green)](https://nodejs.org)
+[![Next.js 16](https://img.shields.io/badge/Next.js-16-black)](https://nextjs.org) [![React 19](https://img.shields.io/badge/React-19-blue)](https://react.dev) [![Node.js 22.24.0 minimum](https://img.shields.io/badge/Node.js-22.24.0%20minimum-green)](https://nodejs.org)
 
 [中文版](./README.zh-TW.md)
 
 ## Setup
 
-You need Node.js 22.22.2+, 24.15.0+ or 26.0.0+ (`nvm install` picks the version in `.nvmrc`), and a Supabase project's URL and publishable (anon) key.
+You need Node.js 22.24.0+, 24.15.0+ or 26.0.0+ (`nvm install` picks the version in `.nvmrc`), and a Supabase project's URL and publishable (anon) key.
 
 Run `npm ci`, then create `.env.local` in the project root. It is already ignored by git.
 

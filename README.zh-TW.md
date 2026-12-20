@@ -2,13 +2,13 @@
 
 讓學生提出提案、參與連署、送出意見回饋和查看公告的校內網站，用 Next.js App Router 和 Supabase 開發。
 
-[![Next.js 16](https://img.shields.io/badge/Next.js-16-black)](https://nextjs.org) [![React 19](https://img.shields.io/badge/React-19-blue)](https://react.dev) [![Node.js 最低版本為 22.22.2](https://img.shields.io/badge/Node.js-22.22.2%20minimum-green)](https://nodejs.org)
+[![Next.js 16](https://img.shields.io/badge/Next.js-16-black)](https://nextjs.org) [![React 19](https://img.shields.io/badge/React-19-blue)](https://react.dev) [![Node.js 最低版本為 22.24.0](https://img.shields.io/badge/Node.js-22.24.0%20minimum-green)](https://nodejs.org)
 
 [English](./README.md)
 
 ## 環境設定
 
-需要 Node.js 22.22.2、24.15.0 或 26.0.0 以上的版本（`nvm install` 會自動選用 `.nvmrc` 指定的版本），以及一個 Supabase 專案的網址和 publishable（anon）key。
+需要 Node.js 22.24.0、24.15.0 或 26.0.0 以上的版本（`nvm install` 會自動選用 `.nvmrc` 指定的版本），以及一個 Supabase 專案的網址和 publishable（anon）key。
 
 先執行 `npm ci`，再在專案根目錄建立 `.env.local`（git 已經設定忽略這個檔案）：
 

@@ -145,6 +145,7 @@ export type ResultCode =
   | 'INVALID_PAYLOAD'
   | 'UNAUTHORIZED'
   | 'FORBIDDEN'
+  | 'NOT_FOUND'
   | 'CONFLICT'
   | 'PAYLOAD_TOO_LARGE'
   | 'UNSUPPORTED_MEDIA'
@@ -154,6 +155,7 @@ export const RESULT_CODES: readonly ResultCode[] = [
   'INVALID_PAYLOAD',
   'UNAUTHORIZED',
   'FORBIDDEN',
+  'NOT_FOUND',
   'CONFLICT',
   'PAYLOAD_TOO_LARGE',
   'UNSUPPORTED_MEDIA',
@@ -164,6 +166,7 @@ export const GENERIC_MESSAGES: Record<ResultCode, string> = {
   INVALID_PAYLOAD: '資料格式不正確，請檢查後再試一次。',
   UNAUTHORIZED: '尚未登入或登入已失效，請重新登入。',
   FORBIDDEN: '沒有執行此操作的權限。',
+  NOT_FOUND: '此項目未公開、已刪除或無法存取。',
   CONFLICT: '資料狀態已變更，無法完成此操作。',
   PAYLOAD_TOO_LARGE: '提交內容過大，請縮減後再試一次。',
   UNSUPPORTED_MEDIA: '不支援的請求格式。',

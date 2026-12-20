@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { useAuth } from '@/components/AuthProvider';
 import { readRights } from '@/lib/rights/client';
-import { makeFailure } from '@/lib/rights/contracts';
+import { GENERIC_MESSAGES, makeFailure, makeSuccess } from '@/lib/rights/contracts';
 import type { RightsResult } from '@/lib/rights/contracts';
 import { validateId } from '@/lib/rights/validation';
 
@@ -47,12 +47,11 @@ export function usePublicItemLink<T extends { readonly id: string }>(
     if (!id.ok) return { current, result: id };
     try {
       const result = await readRights(`/api/rights/items?${new URLSearchParams({ kind, id: id.data })}`, value => {
-        if (value === null) return { item: null };
         const item = parser(value);
         if (!item || item.id !== id.data) throw new TypeError('Invalid linked item');
-        return { item };
+        return item;
       });
-      return { current, result: result.ok ? { ok: true, data: result.data.item } : result };
+      return { current, result: !result.ok && result.code === 'NOT_FOUND' ? makeSuccess(null) : result };
     } catch (error) {
       if (!(error instanceof Error)) throw error;
       return { current, result: makeFailure('UNAVAILABLE') };
@@ -62,7 +61,7 @@ export function usePublicItemLink<T extends { readonly id: string }>(
     if (!read.current()) return makeFailure('UNAVAILABLE');
     const result = read.result;
     setLinked({ scope, item: result.ok ? result.data : null, message: result.ok
-      ? result.data ? '' : '此項目未公開、已刪除或無法存取。'
+      ? result.data ? '' : GENERIC_MESSAGES.NOT_FOUND
       : '無法載入連結項目，請重新載入。' });
     return result;
   }, [scope]);

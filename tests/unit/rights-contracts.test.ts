@@ -75,6 +75,9 @@ describe('pagination boundary', () => {
     expect(parsePageParameters(params)).toEqual({ ok: true, data: { p_limit: 50, p_cursor: cursor, p_query: '🏫' } });
     expect(parsePage({ items: [proposal], nextCursor: cursor }, toProposalDTO)).toEqual({ items: [proposal], nextCursor: cursor });
   });
+  it('rejects unknown page query keys', () => {
+    expect(parsePageParameters(new URLSearchParams('limit=10&search='))).toMatchObject({ ok: false, code: 'INVALID_PAYLOAD' });
+  });
   it('defaults to twenty rows without cursor or query', () => {
     expect(parsePageParameters(new URLSearchParams())).toEqual({ ok: true, data: { p_limit: 20, p_cursor: null, p_query: '' } });
   });

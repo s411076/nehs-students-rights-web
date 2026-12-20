@@ -32,8 +32,13 @@ export function parsePage<T>(data: unknown, itemParser: (item: unknown) => T | n
   return { items, nextCursor: cursor };
 }
 
+export function hasValidQueryKeys(params: URLSearchParams, allowed: readonly string[]): boolean {
+  const remaining = new Set(allowed);
+  return Array.from(params.keys()).every(key => remaining.delete(key));
+}
+
 export function parsePageParameters(params: URLSearchParams): RightsResult<PageParameters> {
-  if (['limit', 'cursor', 'query'].some(key => params.getAll(key).length > 1)) return makeFailure('INVALID_PAYLOAD');
+  if (!hasValidQueryKeys(params, ['limit', 'cursor', 'query'])) return makeFailure('INVALID_PAYLOAD');
   const rawLimit = params.get('limit');
   if (rawLimit !== null && !/^[1-9]\d*$/.test(rawLimit)) return makeFailure('INVALID_PAYLOAD');
   const limit = rawLimit === null ? 20 : Number(rawLimit);
